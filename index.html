@@ -121,7 +121,7 @@ let last="",free=false,folded=false;
 function mapState(){const L=T[lang],c=$("mapbar").classList;c.toggle("free",free);c.toggle("folded",folded);
 $("lock").textContent=free?L.locked:L.unlock;$("lock").setAttribute("aria-pressed",free);
 $("fold").textContent=folded?L.open:L.fold;$("fold").setAttribute("aria-expanded",!folded)}
-function show(path){last=path;if(!API_KEY){$("nokey").hidden=false;return}$("gmap").src=BASE+path+"&key="+E(API_KEY)+"&language="+lang}
+function show(path){last=path;if(!API_KEY){$("nokey").hidden=false;return}const o=$("gmap"),f=o.cloneNode(false);f.src=BASE+path+"&key="+E(API_KEY)+"&language="+lang;o.replaceWith(f)}
 function overview(){const l=[...new Set(Q.filter(q=>q[1]==tab&&q[2]=="main"&&typeof q[9]=="string"&&q[9]).map(q=>q[9]))];
 const w=l.slice(1,-1);show(`directions?origin=${E(l[0])}&destination=${E(l[l.length-1])}${w.length?"&waypoints="+w.map(E).join("|"):""}&mode=driving`)}
 function render(){
