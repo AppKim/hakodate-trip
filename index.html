@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>하코다테의 겨울밤</title>
+<style>
+:root{--ink:#f6efe2;--sub:#a9b4d0;--gold:#ffd88a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#1c2a52,#080d1f 70%);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{max-width:480px;margin:0 auto;padding:20px 14px 50px;text-align:center}
+h1{font:400 28px/1.3 Georgia,"Apple SD Gothic Neo",serif;margin:0;letter-spacing:.04em}
+.sub{color:var(--sub);font-size:13px;margin:4px 0 12px}
+button{font:inherit;cursor:pointer;color:var(--ink);background:transparent;border:1px solid #56648f;border-radius:99px;padding:6px 16px}
+button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#2a1c00;font-weight:700}
+button:focus-visible,a:focus-visible,.node:focus-visible{outline:2px solid var(--gold)}
+#tabs{display:flex;justify-content:center;gap:8px}
+#globe{display:block;width:100%;height:auto;margin:8px 0;touch-action:manipulation}
+#globe text{font:700 11px system-ui,sans-serif;fill:#fff;stroke:#0a1030;stroke-width:3px;paint-order:stroke;pointer-events:none}
+.node{cursor:pointer}
+.halo{animation:glow 1.8s ease-in-out infinite alternate}
+.bulb{animation:glow 1s infinite alternate}
+.flake{animation:fall linear infinite}
+.shake .flake{animation-duration:1.4s!important}
+.shake #ball{animation:shake .25s 4}
+@keyframes glow{from{opacity:.35}to{opacity:1}}
+@keyframes fall{from{transform:translate(0,-20px)}50%{transform:translate(14px,170px)}to{transform:translate(-4px,360px)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#card{text-align:left;background:#fbf6ea;color:#2b2a33;border-radius:18px;padding:18px;margin-top:6px;box-shadow:0 10px 30px #0007}
+#card h2{font:700 18px/1.4 Georgia,"Apple SD Gothic Neo",serif;margin:2px 0 8px}
+#card p{margin:6px 0}
+#card .time{color:#8a6a1c;font-size:13px;font-weight:700}
+#card .warn{color:#a8402f;font-size:13px}
+#card a{color:#1d5b9c}
+#card button{color:#2b2a33;border-color:#c9bd9f}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#wrap{position:relative;margin:10px 0 6px;border:3px solid #cfe6ff;border-radius:28px;overflow:hidden;background:#0d1a42}
+#map{display:block;width:100%;aspect-ratio:36/44;touch-action:none;cursor:grab}
+#map text{font-family:system-ui,sans-serif;font-weight:700;fill:#fff;stroke:#0a1030;paint-order:stroke;pointer-events:none}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+#zoom button{width:38px;height:38px;padding:0;background:#0a1030cc;font-size:18px}
+#views{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.shake .flake{animation-duration:1.4s!important}
+#plan{list-style:none;padding:0;margin:14px 0;text-align:left}
+#plan li{display:grid;grid-template-columns:48px 1fr;gap:10px;margin-bottom:6px}
+#plan .tm{font-weight:700;color:var(--gold);font-size:14px;padding-top:9px}
+#plan .bx{background:#fbf6ea;color:#2b2a33;border-radius:12px;padding:9px 12px}
+#plan .move .bx{background:#ffffff12;color:var(--sub);border:1px dashed #56648f;font-size:13px}
+#plan .move .tm{color:var(--sub);font-weight:400}
+#plan .side .bx{opacity:.8}
+#plan b{display:block}
+#plan small{display:block;font-size:12px;opacity:.8}
+#plan .warn{color:#a8402f;opacity:1}
+#plan a{color:#1d5b9c;font-size:13px}
+#plan .move a{color:#8fd0ff}
+
+#gmap{width:100%;height:340px;border:3px solid #cfe6ff;border-radius:18px;background:#16224a;display:block}
+#mapbar{position:sticky;top:0;z-index:2;background:#0b1128;padding:8px 0}
+#nokey{font-size:13px;color:var(--gold)}
+#plan button{font-size:13px;padding:3px 10px;margin-top:4px;color:#1d5b9c;border-color:#c9bd9f}
+#plan .move button{color:#8fd0ff;border-color:#56648f}
+</style>
+</head>
+<body>
+<main>
+<h1>❄️ 하코다테의 겨울밤</h1>
+<p class="sub">2026.12.17 — 12.19</p>
+<div id="tabs" role="tablist"></div>
+<div id="mapbar"><iframe id="gmap" title="구글맵" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div><button id="day">그날 전체 동선</button></div><p id="nokey" hidden>지도를 보려면 파일의 API_KEY에 키를 넣어 주세요.</p></div>
+<ol id="plan"></ol>
+<p class="sub">전체 동선은 방문 순서를 자동차 경로로 이은 것이에요. 이동·체류 시간은 어림값이에요.</p>
+</main>
+<script>
+// ▼ 여기 따옴표 안에 Maps Embed API 키를 붙여넣으세요
+const API_KEY="";
+const Q=[["m0", 0, "move", "14:45", "🚃", "집 → 하네다공항", 0, "전철로 약 1시간.", "", "", "15:50"], ["h0", 0, "main", "15:50", "🧳", "하네다 수속", 0, "짐 맡기고 보안검색. 터미널은 항공사마다 다르니 예약 메일 확인 (JAL 1터미널, ANA·AIRDO 2터미널).", "", "", "17:05"], ["m2", 0, "move", "17:05", "✈️", "✈️ 하네다 → 하코다테", 0, "비행 1시간 25분.", "", "", "18:30"], ["a1", 0, "main", "18:30", "🛬", "하코다테공항 도착", 0, "짐 찾고 1층 버스 승차장으로.", "", "函館空港", "18:45"], ["m4", 0, "move", "18:45", "🚌", "공항 → 하코다테역", 0, "셔틀버스 약 20분, 700엔.", "", ["函館空港", "ラジェントステイ函館駅前", "transit"], "19:10"], ["a2", 0, "main", "19:15", "🏨", "호텔 체크인", 0, "짐 내려놓고 따뜻하게 갈아입기.", "", "ラジェントステイ函館駅前", "19:45"], ["m6", 0, "move", "19:45", "🚶", "호텔 → 징기스칸", 0, "도보 약 7분.", "", ["ラジェントステイ函館駅前", "成吉思汗 登楽居 函館", "walking"], "20:00"], ["a3", 0, "main", "20:00", "🐑", "징기스칸 登楽居", 0, "생램과 램 타타키.", "17:00~22:00 영업, 수요일 휴무. 예약 추천.", "成吉思汗 登楽居 函館", "21:30"], ["h1", 0, "main", "22:00", "♨️", "호텔 대욕장 · 휴식", 0, "첫날은 일찍 쉬기.", "", "", "23:00"], ["a4", 0, "side", "22:00", "🍣", "(선택) 鮨和処 つかさ", 0, "대욕장 대신 갈 수 있는 2차. 택시 약 10분.", "18:00~3:00 영업, 일요일 휴무.", "鮨和処つかさ 函館", "23:00"], ["a2", 1, "main", "09:00", "🍳", "호텔 조식", 0, "2층 PRE GALO 뷔페에서 느긋하게 아침.", "조식 06:00~10:00, 마지막 입장 09:30.", "ラジェントステイ函館駅前", "10:00"], ["m11", 1, "move", "10:00", "🚃", "호텔 → 고료카쿠", 0, "노면전차 五稜郭公園前 하차 후 도보 약 15분.", "", ["ラジェントステイ函館駅前", "六花亭 五稜郭店", "transit"], "10:45"], ["b2", 1, "main", "10:45", "🍰", "六花亭 五稜郭店", 0, "카페에서 천천히 쉬기. 여유가 있으면 바로 옆 타워도.", "카페 목요일 휴무, 라스트오더 15:30.", "六花亭 五稜郭店", "12:15"], ["m13", 1, "move", "12:15", "🚃", "고료카쿠 → 松風町", 0, "노면전차 松風町 하차.", "", ["六花亭 五稜郭店", "函館ラーメン 鳳蘭", "transit"], "12:50"], ["c2", 1, "main", "12:50", "🍜", "塩ラーメン 鳳蘭", 0, "가볍게 점심.", "11:00~20:00, 화요일 휴무.", "函館ラーメン 鳳蘭", "13:40"], ["m15", 1, "move", "13:40", "🚃", "松風町 → 안젤리크", 0, "노면전차 大町 하차 후 도보.", "", ["函館ラーメン 鳳蘭", "Angelique Voyage 函館", "transit"], "14:20"], ["b4", 1, "main", "14:20", "🍫", "Angelique Voyage", 0, "퐁당 쇼콜라와 크레이프. 이트인 없음.", "10:00~19:00, 월·화 휴무. 오후엔 크레이프가 품절일 수 있어요.", "Angelique Voyage 函館", "14:50"], ["m17", 1, "move", "14:50", "🚶", "안젤리크 → 로프웨이", 0, "도보 약 20분.", "", ["Angelique Voyage 函館", "函館山ロープウェイ", "walking"], "15:15"], ["b5", 1, "main", "15:15", "⛰️", "하코다테산 노을·야경", 0, "해 지는 시간은 16시쯤.", "강풍 시 운휴 가능.", "函館山ロープウェイ", "17:15"], ["m19", 1, "move", "17:15", "🚶", "로프웨이 → 아카렌가", 0, "도보 약 15분.", "", ["函館山ロープウェイ", "金森赤レンガ倉庫", "walking"], "17:45"], ["b6", 1, "main", "17:45", "🎄", "크리스마스 판타지", 0, "18:00 점등 불꽃, 18:30 빨간 트리.", "12/25까지 개최.", "金森赤レンガ倉庫", "18:45"], ["m21", 1, "move", "18:45", "🚃", "아카렌가 → 우오나기", 0, "十字街에서 노면전차로 松風町.", "", ["金森赤レンガ倉庫", "函館活鮮居酒屋 魚和", "transit"], "19:30"], ["b7", 1, "main", "19:30", "🐟", "魚和 Uonagi", 0, "해산물 이자카야 저녁.", "17:00~24:00. 꼭 예약.", "函館活鮮居酒屋 魚和", "21:30"], ["h3", 1, "main", "22:00", "♨️", "호텔 대욕장 · 휴식", 0, "몸 녹이고 푹 자기.", "", "", "23:00"], ["h4", 2, "main", "09:00", "🍳", "호텔 조식 · 체크아웃", 0, "조식 후 천천히 짐 챙기기. 체크아웃하고 짐 맡길 수 있는지 확인.", "조식 마지막 입장 09:30, 체크아웃 11:00.", "ラジェントステイ函館駅前", "11:00"], ["m25", 2, "move", "11:00", "🚃", "호텔 → 아카렌가", 0, "노면전차 十字街 하차.", "", ["ラジェントステイ函館駅前", "金森赤レンガ倉庫", "transit"], "11:30"], ["c3", 2, "main", "11:30", "🛍️", "金森赤レンガ倉庫 쇼핑", 0, "기념품 사기.", "", "金森赤レンガ倉庫", "12:45"], ["m27", 2, "move", "12:45", "🚶", "아카렌가 → 럭키 삐에로", 0, "바로 옆이에요.", "", ["金森赤レンガ倉庫", "ラッキーピエロ ベイエリア本店", "walking"], "12:50"], ["b3", 2, "main", "12:50", "🍔", "럭키 삐에로 베이 본점", 0, "점심. 줄이 길 수 있어요.", "10:00~21:00", "ラッキーピエロ ベイエリア本店", "14:00"], ["m29", 2, "move", "14:00", "🚃", "베이 → 하코다테역", 0, "노면전차로 돌아오기.", "", ["ラッキーピエロ ベイエリア本店", "ラジェントステイ函館駅前", "transit"], "14:30"], ["h5", 2, "main", "14:30", "☕", "자유시간", 0, "카페에서 쉬거나 역 주변 산책.", "", "", "17:00"], ["c4", 2, "main", "17:00", "📦", "짐 찾기", 0, "호텔에서 짐 찾고 역 앞 버스 승차장으로.", "", "ラジェントステイ函館駅前", "17:30"], ["m32", 2, "move", "17:30", "🚌", "하코다테역 → 공항", 0, "셔틀버스 약 20분, 700엔. 시각표는 전날 확인.", "", ["ラジェントステイ函館駅前", "函館空港", "transit"], "17:50"], ["h6", 2, "main", "17:50", "🧳", "공항 수속·선물", 0, "여유 있게 수속.", "", "函館空港", "19:20"], ["m34", 2, "move", "19:20", "✈️", "✈️ 하코다테 → 하네다", 0, "비행 1시간 30분.", "", "", "20:50"], ["m35", 2, "move", "21:15", "🚃", "하네다공항 → 집", 0, "전철로 약 1시간.", "", "", "22:15"]];
+const $=id=>document.getElementById(id),E=encodeURIComponent;
+let tab=0;
+const mins=x=>+x.slice(0,2)*60+ +x.slice(3);
+const span=(a,b)=>{const m=mins(b)-mins(a),h=m/60|0;return (h?h+"시간":"")+(m%60?(h?" ":"")+m%60+"분":"")};
+const BASE="https://www.google.com/maps/embed/v1/";
+function show(path){if(!API_KEY){$("nokey").hidden=false;return}$("gmap").src=BASE+path+"&key="+E(API_KEY)+"&language=ko"}
+function overview(){const l=[...new Set(Q.filter(q=>q[1]==tab&&q[2]=="main"&&typeof q[9]=="string"&&q[9]).map(q=>q[9]))];
+const w=l.slice(1,-1);show(`directions?origin=${E(l[0])}&destination=${E(l[l.length-1])}${w.length?"&waypoints="+w.map(E).join("|"):""}&mode=driving`)}
+function render(){
+$("tabs").innerHTML=["17일 (목)","18일 (금)","19일 (토)"].map((d,i)=>`<button role="tab" aria-selected="${i==tab}" data-t="${i}">${d}</button>`).join("");
+$("plan").innerHTML=Q.filter(q=>q[1]==tab).map(([id,,ty,t,ic,n,,tx,w,m,e])=>`<li class="${ty}"><span class="tm">${t}</span><div class="bx"><b>${ic} ${n}</b><small>${t}~${e} · ${ty=="move"?"이동 ":""}${span(t,e)}</small><small>${tx}</small>${w?`<small class="warn">⚠ ${w}</small>`:""}${m?`<button data-m="${id}">🗺️ 지도에서 보기</button>`:""}</div></li>`).join("");
+}
+document.addEventListener("click",e=>{const d=e.target.dataset;
+if(d.t!==undefined){tab=+d.t;render();overview()}
+else if(d.m){const m=Q.find(q=>q[0]==d.m)[9];show(Array.isArray(m)?`directions?origin=${E(m[0])}&destination=${E(m[1])}&mode=${m[2]}`:`place?q=${E(m)}`)}
+else if(e.target.id=="day")overview()});
+render();overview();
+</script>
+</body>
+</html>
