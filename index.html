@@ -88,7 +88,7 @@ function overview(){const l=[...new Set(Q.filter(q=>q[1]==tab&&q[2]=="main"&&typ
 const w=l.slice(1,-1);show(`directions?origin=${E(l[0])}&destination=${E(l[l.length-1])}${w.length?"&waypoints="+w.map(E).join("|"):""}&mode=driving`)}
 function render(){
 $("tabs").innerHTML=["17일 (목)","18일 (금)","19일 (토)"].map((d,i)=>`<button role="tab" aria-selected="${i==tab}" data-t="${i}">${d}</button>`).join("");
-$("plan").innerHTML=Q.filter(q=>q[1]==tab).map(([id,,ty,t,ic,n,,tx,w,m,e])=>`<li class="${ty}"><span class="tm">${t}</span><div class="bx"><b>${ic} ${n}</b><small>${t}~${e} · ${ty=="move"?"이동 ":""}${span(t,e)}</small><small>${tx}</small>${w?`<small class="warn">⚠ ${w}</small>`:""}${m?`<button data-m="${id}">🗺️ 지도에서 보기</button>`:""}</div></li>`).join("");
+$("plan").innerHTML=Q.filter(q=>q[1]==tab).map(([id,,ty,t,ic,n,,tx,w,m,e])=>`<li class="${ty}"><span class="tm">${t}</span><div class="bx"><b>${ic} ${n}</b><small>${t}~${e} · ${ty=="move"?"이동 ":""}${span(t,e)}</small><small>${tx}</small>${w?`<small class="warn">⚠ ${w}</small>`:""}${m?`<button data-m="${id}">🗺️ 지도에서 보기</button>`:""}${n=="집 → 하네다공항"?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${E("羽田空港")}&travelmode=transit">🧭 현재 위치에서 길찾기</a>`:""}</div></li>`).join("");
 }
 document.addEventListener("click",e=>{const d=e.target.dataset;
 if(d.t!==undefined){tab=+d.t;render();overview()}
