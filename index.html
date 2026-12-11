@@ -70,7 +70,7 @@ html[lang=ja] body{word-break:normal;line-break:strict}
 #lock[aria-pressed=true]{background:var(--gold);color:#2a1c00}
 .folded #lock{display:none}
 #gmap{width:100%;height:min(300px,36vh);border:3px solid #cfe6ff;border-radius:18px;background:#16224a;display:block}
-#mapbar{position:sticky;top:0;z-index:2;margin-top:14px;padding:8px 0}
+#mapbar{position:relative;z-index:2;margin-top:4px;padding:8px 0}
 #mapbar .mapbtns button:not([aria-pressed=true]){background:#0b1128e6}
 #mapbar .mapbtns{position:absolute;top:16px;right:8px;margin:0;flex-direction:column;align-items:flex-end}
 #mapbar .mapbtns button{font-size:11px;padding:3px 9px;box-shadow:0 2px 6px #0006}
@@ -79,18 +79,30 @@ html[lang=ja] body{word-break:normal;line-break:strict}
 #nokey{font-size:13px;color:var(--gold)}
 #plan button{font-size:13px;padding:3px 10px;margin-top:4px;color:#1d5b9c;border-color:#c9bd9f}
 #plan .move button{color:#8fd0ff;border-color:#56648f}
+
+body{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;padding:10px 14px 0}
+#head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;text-align:left}
+#head h1{font-size:21px}
+#head .sub{margin:0;font-size:12px}
+#head #lang{margin:0}
+#scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+#scroll #plan{margin:0 0 14px}
+#gmap{height:32vh;height:32dvh}
+@media (max-height:520px){body{height:auto;overflow:auto}main{height:auto;display:block}#scroll{overflow:visible}#gmap{height:240px}}
 </style>
 </head>
 <body>
 <main>
-<h1 id="ttl">하코다테 여행</h1>
-<p class="sub">2026.12.17 — 12.19</p>
-<div id="lang"><button data-l="ko" lang="ko">한국어</button><button data-l="ja" lang="ja">日本語</button></div>
+<div id="head"><div><h1 id="ttl">하코다테 여행</h1>
+<p class="sub">2026.12.17 — 12.19</p></div><div id="lang"><button data-l="ko" lang="ko">한국어</button><button data-l="ja" lang="ja">日本語</button></div></div>
 <div id="tabs" role="tablist"></div>
 <div id="mapbar"><div id="mapbox"><iframe id="gmap" title="구글맵" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div id="shield"></div></div>
 <div class="mapbtns"><button id="day">그날 전체 동선</button><button id="lock" aria-pressed="false"></button><button id="fold" aria-expanded="true"></button></div><p id="nokey" hidden>지도를 보려면 파일의 API_KEY에 키를 넣어 주세요.</p></div>
+<div id="scroll">
 <ol id="plan"></ol>
 <p class="sub" id="foot">전체 동선은 방문 순서를 자동차 경로로 이은 것이에요. 이동·체류 시간은 어림값이에요.</p>
+</div>
 </main>
 <script>
 // ▼ 여기 따옴표 안에 Maps Embed API 키를 붙여넣으세요
@@ -123,7 +135,7 @@ $("plan").innerHTML=Q.filter(q=>q[1]==tab).map(([id,d,ty,t,ic,n0,,tx0,w0,m,e])=>
 }
 document.addEventListener("click",e=>{const d=e.target.dataset;
 if(d.l){lang=d.l;try{localStorage.setItem("lang",lang)}catch(x){}render();show(last)}
-else if(d.t!==undefined){tab=+d.t;render();overview()}
+else if(d.t!==undefined){tab=+d.t;render();overview();$("scroll").scrollTop=0}
 else if(e.target.id=="lock"){free=!free;mapState()}
 else if(e.target.id=="fold"){folded=!folded;free=false;mapState()}
 else if(d.m){folded=false;mapState();const m=Q.find(q=>q[0]==d.m)[9];show(Array.isArray(m)?`directions?origin=${E(m[0])}&destination=${E(m[1])}&mode=${m[2]}`:`place?q=${E(m)}`)}
