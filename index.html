@@ -2,145 +2,515 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>하코다테 여행</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f2238">
+<meta name="robots" content="noindex">
+<title>函館旅行</title>
 <style>
-:root{--ink:#f6efe2;--sub:#a9b4d0;--gold:#ffd88a}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#1c2a52,#080d1f 70%);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
-main{max-width:480px;margin:0 auto;padding:20px 14px 50px;text-align:center}
-h1{font:400 28px/1.3 Georgia,"Apple SD Gothic Neo",serif;margin:0;letter-spacing:.04em}
-.sub{color:var(--sub);font-size:13px;margin:4px 0 12px}
-button{font:inherit;cursor:pointer;color:var(--ink);background:transparent;border:1px solid #56648f;border-radius:99px;padding:6px 16px}
-button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#2a1c00;font-weight:700}
-button:focus-visible,a:focus-visible,.node:focus-visible{outline:2px solid var(--gold)}
-#lang{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
-#lang button{font-size:12px;padding:3px 12px}
-button[aria-pressed=true]{background:#ffffff22;border-color:var(--gold);font-weight:700}
-html[lang=ja] body{word-break:normal;line-break:strict}
-#tabs{display:flex;justify-content:center;gap:8px}
-#globe{display:block;width:100%;height:auto;margin:8px 0;touch-action:manipulation}
-#globe text{font:700 11px system-ui,sans-serif;fill:#fff;stroke:#0a1030;stroke-width:3px;paint-order:stroke;pointer-events:none}
-.node{cursor:pointer}
-.halo{animation:glow 1.8s ease-in-out infinite alternate}
-.bulb{animation:glow 1s infinite alternate}
-.flake{animation:fall linear infinite}
-.shake .flake{animation-duration:1.4s!important}
-.shake #ball{animation:shake .25s 4}
-@keyframes glow{from{opacity:.35}to{opacity:1}}
-@keyframes fall{from{transform:translate(0,-20px)}50%{transform:translate(14px,170px)}to{transform:translate(-4px,360px)}}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-#card{text-align:left;background:#fbf6ea;color:#2b2a33;border-radius:18px;padding:18px;margin-top:6px;box-shadow:0 10px 30px #0007}
-#card h2{font:700 18px/1.4 Georgia,"Apple SD Gothic Neo",serif;margin:2px 0 8px}
-#card p{margin:6px 0}
-#card .time{color:#8a6a1c;font-size:13px;font-weight:700}
-#card .warn{color:#a8402f;font-size:13px}
-#card a{color:#1d5b9c}
-#card button{color:#2b2a33;border-color:#c9bd9f}
-.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#wrap{position:relative;margin:10px 0 6px;border:3px solid #cfe6ff;border-radius:28px;overflow:hidden;background:#0d1a42}
-#map{display:block;width:100%;aspect-ratio:36/44;touch-action:none;cursor:grab}
-#map text{font-family:system-ui,sans-serif;font-weight:700;fill:#fff;stroke:#0a1030;paint-order:stroke;pointer-events:none}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-#zoom button{width:38px;height:38px;padding:0;background:#0a1030cc;font-size:18px}
-#views{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.shake .flake{animation-duration:1.4s!important}
-#plan{list-style:none;padding:0;margin:14px 0;text-align:left}
-#plan li{display:grid;grid-template-columns:48px 1fr;gap:10px;margin-bottom:6px}
-#plan .tm{font-weight:700;color:var(--gold);font-size:14px;padding-top:9px}
-#plan .bx{background:#fbf6ea;color:#2b2a33;border-radius:12px;padding:9px 12px}
-#plan .move .bx{background:#ffffff12;color:var(--sub);border:1px dashed #56648f;font-size:13px}
-#plan .move .tm{color:var(--sub);font-weight:400}
-#plan .side .bx{opacity:.8}
-#plan b{display:block}
-#plan small{display:block;font-size:12px;opacity:.8}
-#plan .warn{color:#a8402f;opacity:1}
-#plan a{color:#1d5b9c;font-size:13px}
-#plan .move a{color:#8fd0ff}
+:root{
+  --ink:#13233a; --sub:#5b6b80; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --navy:#0f2238; --sea:#1f4e7a; --lamp:#e0892b; --lamp-soft:#fdf1e3;
+  --green:#2f7d5b; --green-soft:#e6f3ec; --violet:#6a55b5; --violet-soft:#efecfa;
+  --safe-t:env(safe-area-inset-top); --safe-b:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans KR","Noto Sans JP",sans-serif;
+  -webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
 
-#mapbox{position:relative}
-#shield{position:absolute;inset:0}
-.free #shield{display:none}
-.folded #mapbox{display:none}
-.mapbtns{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px}
-.mapbtns button{font-size:12px;padding:5px 11px}
-#lock[aria-pressed=true]{background:var(--gold);color:#2a1c00}
-.folded #lock{display:none}
-#gmap{width:100%;height:min(300px,36vh);border:3px solid #cfe6ff;border-radius:18px;background:#16224a;display:block}
-#mapbar{position:relative;z-index:2;margin-top:4px;padding:8px 0}
-#mapbar .mapbtns button:not([aria-pressed=true]){background:#0b1128e6}
-#mapbar .mapbtns{position:absolute;top:16px;right:8px;margin:0;flex-direction:column;align-items:flex-end}
-#mapbar .mapbtns button{font-size:11px;padding:3px 9px;box-shadow:0 2px 6px #0006}
-#mapbar.folded .mapbtns{position:static;flex-direction:row;justify-content:flex-end}
-#mapbar.folded #day{display:none}
-#nokey{font-size:13px;color:var(--gold)}
-#plan button{font-size:13px;padding:3px 10px;margin-top:4px;color:#1d5b9c;border-color:#c9bd9f}
-#plan .move button{color:#8fd0ff;border-color:#56648f}
+/* ── fixed top ── */
+.top{flex:none;padding:calc(var(--safe-t) + 10px) 16px 0;background:var(--bg)}
+.titlerow{display:flex;align-items:center;gap:10px}
+.titlerow h1{margin:0;font-size:22px;letter-spacing:.04em;font-weight:800;color:var(--navy)}
+.titlerow .meta{font-size:12px;color:var(--sub);margin-top:2px}
+.titlerow .grow{flex:1;min-width:0}
+.seg{display:flex;background:#e6ebf2;border-radius:999px;padding:3px}
+.seg button{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;color:var(--sub)}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.iconbtn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e6ebf2;color:var(--navy)}
+.iconbtn svg{width:17px;height:17px}
 
-body{height:100vh;height:100dvh;min-height:0;overflow:hidden}
-main{height:100%;display:flex;flex-direction:column;padding:10px 14px 0}
-#head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;text-align:left}
-#head h1{font-size:21px}
-#head .sub{margin:0;font-size:12px}
-#head #lang{margin:0}
-#scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-#scroll #plan{margin:0 0 14px}
-#gmap{height:32vh;height:32dvh}
-@media (max-height:520px){body{height:auto;overflow:auto}main{height:auto;display:block}#scroll{overflow:visible}#gmap{height:240px}}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tabs button{flex:1;padding:9px 4px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);
+  line-height:1.15;text-align:center}
+.tabs button b{display:block;font-size:15px}
+.tabs button span{font-size:11px;color:var(--sub)}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button.on span{color:#c9d6e6}
+
+/* ── map (fixed, no box behind) ── */
+.mapwrap{flex:none;padding:14px 16px 10px;background:transparent}
+.mapbox{position:relative;height:clamp(190px,32vh,320px);border-radius:16px;overflow:hidden;
+  transition:height .25s ease;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
+.mapbox.interactive iframe{pointer-events:auto}
+.shield{position:absolute;inset:0;z-index:2}
+.mapbox.interactive .shield,.mapbox.collapsed .shield{display:none}
+.toast{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;background:rgba(15,34,56,.9);color:#fff;
+  font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mapbox.interactive{box-shadow:0 0 0 2px var(--lamp)}
+.nokey{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:20px;font-size:13px;line-height:1.6;color:var(--sub);border:1.5px dashed #c7d0dc;border-radius:16px}
+.mapctrl{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.mapctrl button{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.95);
+  box-shadow:0 1px 4px rgba(0,0,0,.22);display:grid;place-items:center;color:var(--navy)}
+.mapctrl button.on{background:var(--lamp);color:#fff}
+.mapctrl svg{width:18px;height:18px}
+.mappill{position:absolute;left:8px;top:8px;max-width:calc(100% - 64px);z-index:3;background:rgba(15,34,56,.86);
+  color:#fff;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapbox.collapsed{height:44px;box-shadow:none}
+.mapbox.collapsed iframe,.mapbox.collapsed .nokey{display:none}
+.mapbox.collapsed .mapctrl{flex-direction:row;top:5px;right:0}
+.mapbox.collapsed .mapctrl .hide-c{display:none}
+.mapbox.collapsed .mappill{top:9px;left:0}
+
+/* ── scrolling list ── */
+.list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:4px 16px calc(var(--safe-b) + 28px)}
+.daysum{background:var(--navy);color:#fff;border-radius:16px;padding:13px 15px;margin-bottom:12px}
+.daysum h2{margin:0 0 4px;font-size:16px}
+.daysum p{margin:0;font-size:12.5px;line-height:1.55;color:#d3deeb}
+
+.item{display:flex;gap:12px;margin-bottom:10px}
+.time{flex:none;width:52px;text-align:right;padding-top:12px}
+.time b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.time span{font-size:11.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.card{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;
+  transition:box-shadow .2s,border-color .2s}
+.card.active{border-color:var(--lamp);box-shadow:0 0 0 2px var(--lamp-soft)}
+.card h3{margin:0;font-size:15px;line-height:1.35}
+.card h3 small{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chip{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef2f7;color:var(--sea);white-space:nowrap}
+.chip.rsv{background:var(--green-soft);color:var(--green)}
+.chip.opt{background:var(--violet-soft);color:var(--violet)}
+.chip.mode{background:var(--lamp-soft);color:#a85a12}
+.info{margin-top:7px;font-size:12.5px;line-height:1.55;color:#33445a}
+.info .h{color:var(--sub)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.acts button,.acts a{font-size:12px;font-weight:700;padding:7px 11px;border-radius:10px;background:#eef2f7;color:var(--sea);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.acts .home{background:var(--navy);color:#fff}
+
+.item.move .card{background:transparent;border-style:dashed;padding:8px 12px}
+.item.move .card h3{font-size:13.5px;font-weight:600;color:#33445a}
+.item.move .time b{font-size:13px;color:var(--sub);font-weight:600}
+
+.notes{margin-top:18px;font-size:12px;color:var(--sub);line-height:1.6}
+.notes h4{margin:0 0 4px;font-size:12.5px;color:var(--ink)}
+.notes ul{margin:0 0 12px;padding-left:18px}
+
+/* home sheet */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,20,35,.45);display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet .panel{width:100%;background:#fff;border-radius:18px 18px 0 0;padding:18px 18px calc(var(--safe-b) + 18px)}
+.sheet h3{margin:0 0 6px;font-size:16px}
+.sheet p{margin:0 0 12px;font-size:12.5px;color:var(--sub);line-height:1.5}
+.sheet input{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+.sheet .row{display:flex;gap:8px;margin-top:12px}
+.sheet .row button{flex:1;padding:11px;border-radius:10px;font-weight:700;background:#eef2f7}
+.sheet .row .pri{background:var(--navy);color:#fff}
 </style>
 </head>
 <body>
-<main>
-<div id="head"><div><h1 id="ttl">하코다테 여행</h1>
-<p class="sub">2026.12.17 — 12.19</p></div><div id="lang"><button data-l="ko" lang="ko">한국어</button><button data-l="ja" lang="ja">日本語</button></div></div>
-<div id="tabs" role="tablist"></div>
-<div id="mapbar"><div id="mapbox"><iframe id="gmap" title="구글맵" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div id="shield"></div></div>
-<div class="mapbtns"><button id="day">그날 전체 동선</button><button id="lock" aria-pressed="false"></button><button id="fold" aria-expanded="true"></button></div><p id="nokey" hidden>지도를 보려면 파일의 API_KEY에 키를 넣어 주세요.</p></div>
-<div id="scroll">
-<ol id="plan"></ol>
-<p class="sub" id="foot">전체 동선은 방문 순서를 자동차 경로로 이은 것이에요. 이동·체류 시간은 어림값이에요.</p>
+<div id="app">
+  <header class="top">
+    <div class="titlerow">
+      <div class="grow">
+        <h1>函館旅行</h1>
+        <div class="meta" id="meta"></div>
+      </div>
+      <div class="seg" role="group" aria-label="language">
+        <button id="lang-ko" data-lang="ko">KO</button>
+        <button id="lang-ja" data-lang="ja">JA</button>
+      </div>
+      <button class="iconbtn" id="homeBtn" aria-label="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+
+  <section class="mapwrap">
+    <div class="mapbox" id="mapbox">
+      <div class="mappill" id="mappill"></div>
+      <div class="mapctrl">
+        <button id="btnRoute" class="hide-c" aria-label="route">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg>
+        </button>
+        <button id="btnInteract" class="hide-c" aria-label="interact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5"/><path d="M12 10V4a1.5 1.5 0 0 1 3 0v6"/><path d="M15 10V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.7-2.3L4 14.5a1.6 1.6 0 0 1 2.4-2L9 15"/></svg>
+        </button>
+        <button id="btnOpen" class="hide-c" aria-label="open in google maps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        </button>
+        <button id="btnCollapse" aria-label="collapse">
+          <svg id="icoCollapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+        </button>
+      </div>
+      <iframe id="map" title="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="nokey" id="nokey" hidden></div>
+      <div class="shield" id="shield"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </section>
+
+  <main class="list" id="list"></main>
 </div>
-</main>
+
+<div class="sheet" id="sheet">
+  <div class="panel">
+    <h3 id="sh-title"></h3>
+    <p id="sh-desc"></p>
+    <input id="sh-input" type="text" autocomplete="street-address">
+    <div class="row">
+      <button id="sh-del"></button>
+      <button id="sh-cancel"></button>
+      <button id="sh-save" class="pri"></button>
+    </div>
+  </div>
+</div>
+
 <script>
-// ▼ 여기 따옴표 안에 Maps Embed API 키를 붙여넣으세요
-const API_KEY="AIzaSyBtdU_TCCX88w-QljkqGoOs-0cBGDg7gHw";
-const Q=[["m0", 0, "move", "14:45", "🚃", "집 → 하네다공항", 0, "전철로 약 1시간.", "", "", "15:50"], ["h0", 0, "main", "15:50", "🧳", "하네다 수속", 0, "짐 맡기고 보안검색. 터미널은 항공사마다 다르니 예약 메일 확인 (JAL 1터미널, ANA·AIRDO 2터미널).", "", "", "17:05"], ["m2", 0, "move", "17:05", "✈️", "하네다 → 하코다테", 0, "비행 1시간 25분.", "", "", "18:30"], ["a1", 0, "main", "18:30", "🛬", "하코다테공항 도착", 0, "짐 찾고 1층 버스 승차장으로.", "", "函館空港", "18:45"], ["m4", 0, "move", "18:45", "🚌", "공항 → 하코다테역", 0, "셔틀버스 약 20분, 700엔.", "", ["函館空港", "ラジェントステイ函館駅前", "transit"], "19:10"], ["a2", 0, "main", "19:15", "🏨", "호텔 체크인", 0, "짐 내려놓고 따뜻하게 갈아입기.", "", "ラジェントステイ函館駅前", "19:45"], ["m6", 0, "move", "19:45", "🚶", "호텔 → 징기스칸", 0, "도보 약 7분.", "", ["ラジェントステイ函館駅前", "成吉思汗 登楽居 函館", "walking"], "20:00"], ["a3", 0, "main", "20:00", "🐑", "징기스칸 登楽居", 0, "생램과 램 타타키.", "17:00~22:00 영업, 수요일 휴무. 예약 추천.", "成吉思汗 登楽居 函館", "21:30"], ["h1", 0, "main", "22:00", "♨️", "호텔 대욕장 · 휴식", 0, "첫날은 일찍 쉬기.", "", "", "23:00"], ["a4", 0, "side", "22:00", "🍣", "(선택) 鮨和処 つかさ", 0, "대욕장 대신 갈 수 있는 2차. 택시 약 10분.", "18:00~3:00 영업, 일요일 휴무.", "鮨和処つかさ 函館", "23:00"], ["a2", 1, "main", "09:00", "🍳", "호텔 조식", 0, "2층 PRE GALO 뷔페에서 느긋하게 아침.", "조식 06:00~10:00, 마지막 입장 09:30.", "ラジェントステイ函館駅前", "10:00"], ["m11", 1, "move", "10:00", "🚃", "호텔 → 고료카쿠", 0, "노면전차 五稜郭公園前 하차 후 도보 약 15분.", "", ["ラジェントステイ函館駅前", "六花亭 五稜郭店", "transit"], "10:45"], ["b2", 1, "main", "10:45", "🍰", "六花亭 五稜郭店", 0, "카페에서 천천히 쉬기. 여유가 있으면 바로 옆 타워도.", "카페 목요일 휴무, 라스트오더 15:30.", "六花亭 五稜郭店", "12:15"], ["m13", 1, "move", "12:15", "🚃", "고료카쿠 → 松風町", 0, "노면전차 松風町 하차.", "", ["六花亭 五稜郭店", "函館ラーメン 鳳蘭", "transit"], "12:50"], ["c2", 1, "main", "12:50", "🍜", "塩ラーメン 鳳蘭", 0, "가볍게 점심.", "11:00~20:00, 화요일 휴무.", "函館ラーメン 鳳蘭", "13:40"], ["m15", 1, "move", "13:40", "🚃", "松風町 → 안젤리크", 0, "노면전차 大町 하차 후 도보.", "", ["函館ラーメン 鳳蘭", "Angelique Voyage 函館", "transit"], "14:20"], ["b4", 1, "main", "14:20", "🍫", "Angelique Voyage", 0, "퐁당 쇼콜라와 크레이프. 이트인 없음.", "10:00~19:00, 월·화 휴무. 오후엔 크레이프가 품절일 수 있어요.", "Angelique Voyage 函館", "14:50"], ["m17", 1, "move", "14:50", "🚶", "안젤리크 → 로프웨이", 0, "도보 약 20분.", "", ["Angelique Voyage 函館", "函館山ロープウェイ", "walking"], "15:15"], ["b5", 1, "main", "15:15", "⛰️", "하코다테산 노을·야경", 0, "해 지는 시간은 16시쯤.", "강풍 시 운휴 가능.", "函館山ロープウェイ", "17:15"], ["m19", 1, "move", "17:15", "🚶", "로프웨이 → 아카렌가", 0, "도보 약 15분.", "", ["函館山ロープウェイ", "金森赤レンガ倉庫", "walking"], "17:45"], ["b6", 1, "main", "17:45", "🎄", "크리스마스 판타지", 0, "18:00 점등 불꽃, 18:30 빨간 트리.", "12/25까지 개최.", "金森赤レンガ倉庫", "18:45"], ["m21", 1, "move", "18:45", "🚃", "아카렌가 → 우오나기", 0, "十字街에서 노면전차로 松風町.", "", ["金森赤レンガ倉庫", "函館活鮮居酒屋 魚和", "transit"], "19:30"], ["b7", 1, "main", "19:30", "🐟", "魚和 Uonagi", 0, "해산물 이자카야 저녁.", "17:00~24:00. 꼭 예약.", "函館活鮮居酒屋 魚和", "21:30"], ["h3", 1, "main", "22:00", "♨️", "호텔 대욕장 · 휴식", 0, "몸 녹이고 푹 자기.", "", "", "23:00"], ["h4", 2, "main", "09:00", "🍳", "호텔 조식 · 체크아웃", 0, "조식 후 천천히 짐 챙기기. 체크아웃하고 짐 맡길 수 있는지 확인.", "조식 마지막 입장 09:30, 체크아웃 11:00.", "ラジェントステイ函館駅前", "11:00"], ["m25", 2, "move", "11:00", "🚃", "호텔 → 아카렌가", 0, "노면전차 十字街 하차.", "", ["ラジェントステイ函館駅前", "金森赤レンガ倉庫", "transit"], "11:30"], ["c3", 2, "main", "11:30", "🛍️", "金森赤レンガ倉庫 쇼핑", 0, "기념품 사기.", "", "金森赤レンガ倉庫", "12:45"], ["m27", 2, "move", "12:45", "🚶", "아카렌가 → 럭키 삐에로", 0, "바로 옆이에요.", "", ["金森赤レンガ倉庫", "ラッキーピエロ ベイエリア本店", "walking"], "12:50"], ["b3", 2, "main", "12:50", "🍔", "럭키 삐에로 베이 본점", 0, "점심. 줄이 길 수 있어요.", "10:00~21:00", "ラッキーピエロ ベイエリア本店", "14:00"], ["m29", 2, "move", "14:00", "🚃", "베이 → 하코다테역", 0, "노면전차로 돌아오기.", "", ["ラッキーピエロ ベイエリア本店", "ラジェントステイ函館駅前", "transit"], "14:30"], ["h5", 2, "main", "14:30", "☕", "자유시간", 0, "카페에서 쉬거나 역 주변 산책.", "", "", "17:00"], ["c4", 2, "main", "17:00", "📦", "짐 찾기", 0, "호텔에서 짐 찾고 역 앞 버스 승차장으로.", "", "ラジェントステイ函館駅前", "17:30"], ["m32", 2, "move", "17:30", "🚌", "하코다테역 → 공항", 0, "셔틀버스 약 20분, 700엔. 시각표는 전날 확인.", "", ["ラジェントステイ函館駅前", "函館空港", "transit"], "17:50"], ["h6", 2, "main", "17:50", "🧳", "공항 수속·선물", 0, "여유 있게 수속.", "", "函館空港", "19:20"], ["m34", 2, "move", "19:20", "✈️", "하코다테 → 하네다", 0, "비행 1시간 30분.", "", "", "20:50"], ["m35", 2, "move", "21:15", "🚃", "하네다공항 → 집", 0, "전철로 약 1시간.", "", "", "22:15"]];
-const $=id=>document.getElementById(id),E=encodeURIComponent;
-let tab=0,lang="ko";
-try{if(localStorage.getItem("lang")=="ja")lang="ja"}catch(e){}
-const JA={"0m0": ["自宅 → 羽田空港", "電車で約1時間。", ""], "0h0": ["羽田で搭乗手続き", "荷物を預けて保安検査。ターミナルは航空会社で異なるので予約メールを確認（JALは第1、ANA・AIRDOは第2）。", ""], "0m2": ["羽田 → 函館", "飛行時間は1時間25分。", ""], "0a1": ["函館空港に到着", "荷物を受け取って1階のバス乗り場へ。", ""], "0m4": ["空港 → 函館駅", "シャトルバスで約20分、700円。", ""], "0a2": ["ホテルにチェックイン", "荷物を置いて暖かい服に着替える。", ""], "0m6": ["ホテル → ジンギスカン", "徒歩約7分。", ""], "0a3": ["ジンギスカン 登楽居", "生ラムとラムのたたき。", "営業17:00～22:00、水曜定休。予約がおすすめ。"], "0h1": ["ホテルの大浴場・休憩", "初日は早めに休む。", ""], "0a4": ["（任意）鮨和処 つかさ", "大浴場の代わりに行ける2軒目。タクシーで約10分。", "営業18:00～3:00、日曜定休。"], "1a2": ["ホテルの朝食", "2階 PRE GALOのビュッフェでゆっくり朝ごはん。", "朝食6:00～10:00、最終入店9:30。"], "1m11": ["ホテル → 五稜郭", "市電「五稜郭公園前」下車、徒歩約15分。", ""], "1b2": ["六花亭 五稜郭店", "カフェでゆっくり休憩。余裕があれば隣のタワーへ。", "カフェは木曜休み、ラストオーダー15:30。"], "1m13": ["五稜郭 → 松風町", "市電「松風町」下車。", ""], "1c2": ["塩ラーメン 鳳蘭", "軽めの昼食。", "営業11:00～20:00、火曜定休。"], "1m15": ["松風町 → アンジェリック", "市電「大町」下車、徒歩。", ""], "1b4": ["Angelique Voyage", "フォンダンショコラとクレープ。イートインなし。", "営業10:00～19:00、月・火曜休み。午後はクレープが売り切れることも。"], "1m17": ["アンジェリック → ロープウェイ", "徒歩約20分。", ""], "1b5": ["函館山の夕景・夜景", "日の入りは16時ごろ。", "強風の場合は運休の可能性あり。"], "1m19": ["ロープウェイ → 赤レンガ", "徒歩約15分。", ""], "1b6": ["はこだてクリスマスファンタジー", "18:00に点灯の花火、18:30に赤いツリー。", "12/25まで開催。"], "1m21": ["赤レンガ → 魚和", "十字街から市電で松風町へ。", ""], "1b7": ["魚和 Uonagi", "海鮮居酒屋で夕食。", "営業17:00～24:00。要予約。"], "1h3": ["ホテルの大浴場・休憩", "体を温めてぐっすり。", ""], "2h4": ["ホテルの朝食・チェックアウト", "朝食後はゆっくり荷造り。チェックアウトして荷物を預けられるか確認。", "朝食の最終入店9:30、チェックアウト11:00。"], "2m25": ["ホテル → 赤レンガ", "市電「十字街」下車。", ""], "2c3": ["金森赤レンガ倉庫で買い物", "お土産を買う。", ""], "2m27": ["赤レンガ → ラッキーピエロ", "すぐ隣です。", ""], "2b3": ["ラッキーピエロ ベイエリア本店", "昼食。行列ができることも。", "営業10:00～21:00"], "2m29": ["ベイエリア → 函館駅", "市電で戻る。", ""], "2h5": ["自由時間", "カフェで休憩か、駅周辺を散歩。", ""], "2c4": ["荷物の受け取り", "ホテルで荷物を受け取り、駅前のバス乗り場へ。", ""], "2m32": ["函館駅 → 空港", "シャトルバスで約20分、700円。時刻表は前日に確認。", ""], "2h6": ["空港で手続き・お土産", "余裕をもって手続き。", ""], "2m34": ["函館 → 羽田", "飛行時間は1時間30分。", ""], "2m35": ["羽田空港 → 自宅", "電車で約1時間。", ""]};
-const T={ko:{unlock:"🖐 지도 움직이기",locked:"🔒 지도 고정",fold:"▲ 지도 접기",open:"▼ 지도 펼치기",title:"하코다테 여행",tabs:["17일 (목)","18일 (금)","19일 (토)"],h:"시간",m:"분",sp:" ",move:"이동 ",see:"🗺️ 지도에서 보기",nav:"🧭 현재 위치에서 길찾기",back:"🧭 하네다에서 집까지 길찾기",day:"그날 전체 동선",map:"구글맵",nokey:"지도를 보려면 파일의 API_KEY에 키를 넣어 주세요.",foot:"전체 동선은 방문 순서를 자동차 경로로 이은 것이에요. 이동·체류 시간은 어림값이에요."},
-ja:{unlock:"🖐 地図を操作",locked:"🔒 地図を固定",fold:"▲ 地図を閉じる",open:"▼ 地図を開く",title:"函館旅行",tabs:["17日（木）","18日（金）","19日（土）"],h:"時間",m:"分",sp:"",move:"移動 ",see:"🗺️ 地図で見る",nav:"🧭 現在地からの経路",back:"🧭 羽田から自宅までの経路",day:"この日の全ルート",map:"Googleマップ",nokey:"地図を表示するには、ファイルのAPI_KEYにキーを入れてください。",foot:"全ルートは訪問順を車の経路でつないだものです。移動・滞在時間は目安です。"}};
-const mins=x=>+x.slice(0,2)*60+ +x.slice(3);
-const span=(a,b)=>{const m=mins(b)-mins(a),h=m/60|0;const L=T[lang];return (h?h+L.h:"")+(m%60?(h?L.sp:"")+m%60+L.m:"")};
-const BASE="https://www.google.com/maps/embed/v1/";
-let last="",free=false,folded=false;
-function mapState(){const L=T[lang],c=$("mapbar").classList;c.toggle("free",free);c.toggle("folded",folded);
-$("lock").textContent=free?L.locked:L.unlock;$("lock").setAttribute("aria-pressed",free);
-$("fold").textContent=folded?L.open:L.fold;$("fold").setAttribute("aria-expanded",!folded)}
-function show(path){last=path;if(!API_KEY){$("nokey").hidden=false;return}const o=$("gmap"),f=o.cloneNode(false);f.src=BASE+path+"&key="+E(API_KEY)+"&language="+lang;o.replaceWith(f)}
-function overview(){const l=[...new Set(Q.filter(q=>q[1]==tab&&q[2]=="main"&&typeof q[9]=="string"&&q[9]).map(q=>q[9]))];
-const w=l.slice(1,-1);show(`directions?origin=${E(l[0])}&destination=${E(l[l.length-1])}${w.length?"&waypoints="+w.map(E).join("|"):""}&mode=driving`)}
-function render(){
-const L=T[lang];
-document.documentElement.lang=lang;document.title=L.title;
-$("ttl").textContent=L.title;$("foot").textContent=L.foot;$("day").textContent=L.day;$("nokey").textContent=L.nokey;$("gmap").title=L.map;
-document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lang));
-mapState();
-$("tabs").innerHTML=L.tabs.map((d,i)=>`<button role="tab" aria-selected="${i==tab}" data-t="${i}">${d}</button>`).join("");
-$("plan").innerHTML=Q.filter(q=>q[1]==tab).map(([id,d,ty,t,ic,n0,,tx0,w0,m,e])=>{const[n,tx,w]=lang=="ja"?JA[d+id]:[n0,tx0,w0];return `<li class="${ty}"><span class="tm">${t}</span><div class="bx"><b>${ic} ${n}</b><small>${t}~${e} · ${ty=="move"?L.move:""}${span(t,e)}</small><small>${tx}</small>${w?`<small class="warn">⚠ ${w}</small>`:""}${m?`<button data-m="${id}">${L.see}</button>`:""}${id=="m0"?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${E("羽田空港")}&travelmode=transit">${L.nav}</a>`:""}${id=="m35"?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${E("羽田空港")}&travelmode=transit">${L.back}</a>`:""}</div></li>`}).join("");
+/* ============================================================
+   ▼ 여기에 Google Maps Embed API 키를 넣으세요
+     (Google Cloud에서 HTTP 리퍼러를 https://<아이디>.github.io/* 로 제한 권장)
+   ============================================================ */
+const MAPS_API_KEY = "AIzaSyBtdU_TCCX88w-QljkqGoOs-0cBGDg7gHw";
+
+/* ── 장소 (공개 페이지: 집 주소·역 이름 없음) ── */
+const L = {
+  HND:    "羽田空港",
+  HKD:    "函館空港",
+  HOTEL:  "ラ・ジェント・ステイ函館駅前 函館市若松町12-8",
+  TORAI:  "成吉思汗 登楽居 函館市松風町7-12",
+  HOURAN: "函館ラーメン 鳳蘭 函館市松風町5-13",
+  GORYO:  "五稜郭公園 函館",
+  ROKKA:  "六花亭 五稜郭店 函館市五稜郭町27-6",
+  ROPE:   "函館山ロープウェイ 山麓駅",
+  TOP:    "函館山展望台",
+  XMAS:   "金森赤レンガ倉庫 函館市末広町",
+  UOWA:   "函館活鮮居酒屋 魚和 函館市松風町4-10",
+  TSUKASA:"鮨和処つかさ 函館市梁川町19-10",
+  LP:     "ラッキーピエロ ベイエリア本店 函館市末広町23-18",
+  HACHI:  "八幡坂 函館",
+  MOTO:   "カトリック元町教会 函館",
+  ANGE:   "アンジェリック ヴォヤージュ 函館市弥生町3-11"
+};
+const P = (q)=>({mode:"place",q});
+const D = (o,d,travel,wp)=>({mode:"dir",o,d,travel:travel||"walking",wp:wp||[]});
+
+/* ── UI 문구 ── */
+const T = {
+  ko:{meta:"2026.12.17(목) – 12.19(토) · 2명",
+      route:"하루 전체 동선",interact:"지도 조작",locked:"지도 고정됨",collapse:"지도 접기",expand:"지도 펼치기",
+      view:"지도에서 보기",stay:"체류",travel:"소요",min:"분",h:"시간",rsv:"예약 완료",opt:"선택",
+      hours:"영업",toHnd:"집 → 하네다 길찾기",toHome:"하네다 → 집 길찾기",
+      noKey:"index.html 맨 아래 스크립트의 MAPS_API_KEY에<br>Google Maps Embed API 키를 넣으면 지도가 표시돼요.",
+      shTitle:"집 주소 설정",shDesc:"이 아이폰의 브라우저에만 저장되고, 페이지(GitHub)에는 올라가지 않아요. 길찾기 버튼에서만 사용됩니다.",
+      shPh:"예: 집 주소 또는 장소명",save:"저장",cancel:"닫기",del:"삭제",
+      dayRouteLbl:"전체 동선",openG:"구글맵에서 열기",hintLock:"✋ 버튼을 누르면 지도를 움직일 수 있어요",hintOn:"지도 조작 켜짐",hintOff:"지도 고정됨",
+      days:["12/17","12/18","12/19"],dows:["목","금","토"]},
+  ja:{meta:"2026.12.17(木) – 12.19(土) · 2名",
+      route:"1日の全ルート",interact:"地図を操作",locked:"地図を固定",collapse:"地図をたたむ",expand:"地図を開く",
+      view:"地図で見る",stay:"滞在",travel:"所要",min:"分",h:"時間",rsv:"予約済み",opt:"任意",
+      hours:"営業",toHnd:"自宅 → 羽田 経路",toHome:"羽田 → 自宅 経路",
+      noKey:"index.html 下部スクリプトの MAPS_API_KEY に<br>Google Maps Embed API キーを入れると地図が表示されます。",
+      shTitle:"自宅住所の設定",shDesc:"このiPhoneのブラウザにのみ保存され、ページ(GitHub)には含まれません。経路ボタンでのみ使います。",
+      shPh:"例:自宅住所または場所名",save:"保存",cancel:"閉じる",del:"削除",
+      dayRouteLbl:"全ルート",openG:"Googleマップで開く",hintLock:"✋ボタンを押すと地図を操作できます",hintOff:"地図を固定しました",hintOn:"地図の操作オン",
+      days:["12/17","12/18","12/19"],dows:["木","金","土"]}
+};
+
+/* ── 일정 데이터 ── */
+const DAYS = [
+ { // 12/17
+  title:{ko:"1일차 · 도착하는 밤",ja:"1日目 · 到着の夜"},
+  sum:{ko:"저녁 비행기로 하코다테 도착 → 체크인 → 징기스칸. 첫날은 무리 없이 호텔 온천으로 마무리.",
+       ja:"夕方の便で函館へ → チェックイン → ジンギスカン。初日は無理せずホテルの温泉で締めくくり。"},
+  route:D(L.HKD,L.TORAI,"driving",[L.HOTEL]),
+  items:[
+   {s:"15:30",e:"16:30",kind:"move",name:{ko:"집 → 하네다공항",ja:"自宅 → 羽田空港"},
+    mode:{ko:"🚃 대중교통",ja:"🚃 公共交通"},
+    info:{ko:"소요시간은 아래 버튼으로 실시간 확인. 16:30쯤 도착을 목표로.",ja:"所要時間は下のボタンで確認。16:30頃の到着が目安。"},
+    map:P(L.HND),btn:"toHnd"},
+   {s:"16:30",e:"17:05",kind:"spot",name:{ko:"하네다공항 국내선 · 탑승 수속",ja:"羽田空港 国内線 · 搭乗手続き"},
+    info:{ko:"보안검사는 항공사 마감시간 전까지 여유 있게 통과.",ja:"保安検査は航空会社の締切時刻より余裕をもって。"},
+    map:P(L.HND)},
+   {s:"17:05",e:"18:30",kind:"move",name:{ko:"✈️ 하네다 → 하코다테",ja:"✈️ 羽田 → 函館"},
+    mode:{ko:"✈️ 비행기",ja:"✈️ 飛行機"},map:D(L.HND,L.HKD,"flying")},
+   {s:"18:30",e:"18:50",kind:"spot",name:{ko:"하코다테공항 도착 · 짐 찾기",ja:"函館空港 到着 · 荷物受取"},map:P(L.HKD)},
+   {s:"18:50",e:"19:15",kind:"move",name:{ko:"공항 → 호텔",ja:"空港 → ホテル"},
+    mode:{ko:"🚌 셔틀버스 / 🚕 택시",ja:"🚌 シャトルバス / 🚕 タクシー"},
+    info:{ko:"공항 셔틀버스 함館駅 방면 약 20분·대인 700엔. 택시도 약 20분.",ja:"空港シャトルバス函館駅方面 約20分・大人700円。タクシーも約20分。"},
+    map:D(L.HKD,L.HOTEL,"driving")},
+   {s:"19:15",e:"19:45",kind:"stay",name:{ko:"라젠트 스테이 하코다테에키마에 · 체크인",ja:"ラ・ジェント・ステイ函館駅前 · チェックイン"},
+    hours:{ko:"체크인 15:00 / 체크아웃 11:00",ja:"チェックイン15:00 / チェックアウト11:00"},
+    info:{ko:"조식 06:00–10:00 (L.O. 9:30) · 2층 레스토랑 ‘プレガロ’ 일식·양식 뷔페<br>대욕장 ‘ぽんの湯’(천연온천·사우나) 15:00–다음 날 9:30",
+          ja:"朝食 6:00–10:00 (L.O. 9:30) · 2階レストラン「プレガロ」和洋ビュッフェ<br>大浴場「ぽんの湯」(天然温泉・サウナ) 15:00–翌9:30"},
+    map:P(L.HOTEL)},
+   {s:"19:50",e:"20:00",kind:"move",name:{ko:"호텔 → 登楽居",ja:"ホテル → 登楽居"},mode:{ko:"🚶 도보 약 8분",ja:"🚶 徒歩 約8分"},
+    map:D(L.HOTEL,L.TORAI,"walking")},
+   {s:"20:00",e:"21:30",kind:"food",badge:"rsv",name:{ko:"成吉思汗 登楽居 (징기스칸)",ja:"成吉思汗 登楽居(ジンギスカン)"},
+    hours:{ko:"17:00–23:00 (L.O. 22:30) · 수요일 휴무",ja:"17:00–23:00 (L.O. 22:30) · 水曜定休"},
+    info:{ko:"생램 징기스칸·라무샤부. 레몬사워 60분 무제한(550엔) 메뉴도 있음.",ja:"生ラムのジンギスカン・ラムしゃぶ。レモンサワー60分飲み放題(550円)も。"},
+    map:P(L.TORAI)},
+   {s:"21:30",e:"21:40",kind:"move",name:{ko:"登楽居 → 호텔",ja:"登楽居 → ホテル"},mode:{ko:"🚶 도보 약 8분",ja:"🚶 徒歩 約8分"},
+    map:D(L.TORAI,L.HOTEL,"walking")},
+   {s:"21:45",e:"23:00",kind:"stay",name:{ko:"호텔 온천 ‘ぽんの湯’에서 휴식",ja:"ホテルの温泉「ぽんの湯」でひと休み"},map:P(L.HOTEL)}
+  ]},
+ { // 12/18
+  title:{ko:"2일차 · 오롯이 하코다테",ja:"2日目 · まるごと函館"},
+  sum:{ko:"느긋한 조식 → 시오라멘 → 五稜郭·六花亭 → 해질녘 하코다테산 야경 → 크리스마스 판타지 불꽃(18:00) → 魚和.",
+       ja:"ゆっくり朝食 → 塩ラーメン → 五稜郭・六花亭 → 夕暮れの函館山夜景 → クリスマスファンタジー花火(18:00) → 魚和。"},
+  route:D(L.HOTEL,L.UOWA,"driving",[L.HOURAN,L.ROKKA,L.ROPE,L.XMAS]),
+  items:[
+   {s:"08:30",e:"09:20",kind:"food",name:{ko:"호텔 조식 (뷔페)",ja:"ホテル朝食(ビュッフェ)"},
+    hours:{ko:"06:00–10:00 (L.O. 9:30)",ja:"6:00–10:00 (L.O. 9:30)"},map:P(L.HOTEL)},
+   {s:"09:20",e:"11:15",kind:"stay",name:{ko:"호텔에서 여유 시간",ja:"ホテルでのんびり"},
+    info:{ko:"아침 온천은 9:30까지.",ja:"朝の温泉は9:30まで。"},map:P(L.HOTEL)},
+   {s:"11:15",e:"11:25",kind:"move",name:{ko:"호텔 → 鳳蘭",ja:"ホテル → 鳳蘭"},mode:{ko:"🚶 도보 약 7분",ja:"🚶 徒歩 約7分"},
+    map:D(L.HOTEL,L.HOURAN,"walking")},
+   {s:"11:30",e:"12:15",kind:"food",name:{ko:"函館ラーメン 鳳蘭",ja:"函館ラーメン 鳳蘭"},
+    hours:{ko:"11:00–21:30 · 화요일 휴무",ja:"11:00–21:30 · 火曜定休"},
+    info:{ko:"1950년 창업 노포. ‘라멘’ 하면 시오라멘. 큼직한 슈마이도 명물.",ja:"1950年創業の老舗。「ラーメン」で塩が出てくる。大ぶりのシューマイも名物。"},
+    map:P(L.HOURAN)},
+   {s:"12:20",e:"12:50",kind:"move",name:{ko:"鳳蘭 → 五稜郭公園",ja:"鳳蘭 → 五稜郭公園"},
+    mode:{ko:"🚋 노면전차(시덴) 약 15분 + 🚶 10분",ja:"🚋 市電 約15分 + 🚶 10分"},
+    map:D(L.HOURAN,L.GORYO,"transit")},
+   {s:"12:50",e:"13:50",kind:"spot",name:{ko:"五稜郭公園 산책",ja:"五稜郭公園 散策"},
+    info:{ko:"별 모양 성곽 해자를 따라 천천히. 눈길 미끄럼 주의.",ja:"星形の堀沿いをゆっくり。雪道に注意。"},map:P(L.GORYO)},
+   {s:"13:50",e:"15:00",kind:"food",name:{ko:"六花亭 五稜郭店 (카페·쇼핑)",ja:"六花亭 五稜郭店(喫茶・買い物)"},
+    hours:{ko:"매장 9:30–17:30 · 킷사 11:00–16:00 (L.O. 15:30) · 목요일 휴무",ja:"売店9:30–17:30 · 喫茶11:00–16:00 (L.O. 15:30) · 木曜定休"},
+    info:{ko:"킷사는 예약 불가, 만석이면 이름 적고 대기. 공원 쪽 큰 창이 명당.",ja:"喫茶は予約不可、満席時は名前を書いて待つ。公園側の大窓が特等席。"},
+    map:P(L.ROKKA)},
+   {s:"15:00",e:"15:45",kind:"move",name:{ko:"六花亭 → 로프웨이 산록역",ja:"六花亭 → ロープウェイ山麓駅"},
+    mode:{ko:"🚋 시덴(十字街 방면) 약 25분 + 🚶 10분",ja:"🚋 市電(十字街方面) 約25分 + 🚶 10分"},
+    map:D(L.ROKKA,L.ROPE,"transit")},
+   {s:"15:45",e:"17:15",kind:"spot",name:{ko:"하코다테산 야경 (로프웨이)",ja:"函館山 夜景(ロープウェイ)"},
+    hours:{ko:"10:00–21:00 (10/1–4/19) · 약 15분 간격 · 강풍 시 운휴",ja:"10:00–21:00 (10/1–4/19) · 約15分間隔 · 強風時運休"},
+    info:{ko:"일몰(16시 전후) 전에 올라가 노을 → 야경 순서로. 해질녘이 가장 붐비니 일찍. 산정은 매우 추우니 방한 필수.",
+          ja:"日没(16時前後)前に登り、夕焼け→夜景の順に。夕暮れが最も混むので早めに。山頂はかなり寒いので防寒必須。"},
+    map:D(L.ROPE,L.TOP,"walking")},
+   {s:"17:15",e:"17:45",kind:"move",name:{ko:"하산 → 赤レンガ倉庫群",ja:"下山 → 赤レンガ倉庫群"},mode:{ko:"🚡 로프웨이 + 🚶 도보 약 15분",ja:"🚡 ロープウェイ + 🚶 徒歩 約15分"},
+    map:D(L.ROPE,L.XMAS,"walking")},
+   {s:"17:45",e:"18:45",kind:"spot",name:{ko:"はこだてクリスマスファンタジー",ja:"はこだてクリスマスファンタジー"},
+    hours:{ko:"12/1–12/25 · 점등 16:30–17:45, 18:00–22:00",ja:"12/1–12/25 · 点灯16:30–17:45、18:00–22:00"},
+    info:{ko:"18:00 재점등과 함께 불꽃 · 18:30 ‘프리미엄 레드트리’(약 15분) · 스프바 16:30–20:00(1잔 700엔) · 입장 무료",
+          ja:"18:00 再点灯と花火 · 18:30「プレミアムレッドツリー」(約15分) · スープバー16:30–20:00(1杯700円) · 入場無料"},
+    map:P(L.XMAS)},
+   {s:"18:50",e:"19:25",kind:"move",name:{ko:"베이에리어 → 魚和",ja:"ベイエリア → 魚和"},
+    mode:{ko:"🚋 시덴 十字街 → 松風町 약 10분 + 🚶 3분 (또는 🚕)",ja:"🚋 市電 十字街→松風町 約10分 + 🚶3分(または🚕)"},
+    map:D(L.XMAS,L.UOWA,"transit")},
+   {s:"19:30",e:"21:30",kind:"food",badge:"rsv",name:{ko:"函館活鮮居酒屋 魚和 (우오나기)",ja:"函館活鮮居酒屋 魚和(うおなぎ)"},
+    info:{ko:"활오징어 등 하코다테 근해 해산물과 ‘하코다테 와규’가 자랑.",ja:"活イカなど地元の海鮮と「はこだて和牛」が自慢。"},
+    map:P(L.UOWA)},
+   {s:"21:45",e:"23:00",kind:"food",badge:"opt",name:{ko:"(2차) 鮨和処つかさ",ja:"(二軒目)鮨和処つかさ"},
+    hours:{ko:"18:00–다음 날 3:00 · 일요일 휴무",ja:"18:00–翌3:00 · 日曜定休"},
+    info:{ko:"五稜郭 쪽, 택시 약 10분. 배가 남으면 초밥 몇 점만. 아니면 바로 호텔로(도보 약 7분).",
+          ja:"五稜郭方面、タクシー約10分。お腹に余裕があれば数貫だけ。なければそのままホテルへ(徒歩約7分)。"},
+    map:D(L.UOWA,L.TSUKASA,"driving")}
+  ]},
+ { // 12/19
+  title:{ko:"3일차 · 베이에리어와 모토마치",ja:"3日目 · ベイエリアと元町"},
+  sum:{ko:"체크아웃 후 럭키 삐에로 → 비탈길 산책 → Angelique Voyage 크레이프 → 역 주변에서 쉬다가 공항으로.",
+       ja:"チェックアウト後、ラッキーピエロ → 坂道散歩 → アンジェリックヴォヤージュのクレープ → 駅周辺でひと休みして空港へ。"},
+  route:D(L.HOTEL,L.HKD,"driving",[L.LP,L.HACHI,L.ANGE,L.HOTEL]),
+  items:[
+   {s:"08:30",e:"09:20",kind:"food",name:{ko:"호텔 조식 (뷔페)",ja:"ホテル朝食(ビュッフェ)"},
+    hours:{ko:"06:00–10:00 (L.O. 9:30)",ja:"6:00–10:00 (L.O. 9:30)"},map:P(L.HOTEL)},
+   {s:"09:20",e:"10:40",kind:"stay",name:{ko:"짐 정리 · 체크아웃",ja:"荷造り · チェックアウト"},
+    hours:{ko:"체크아웃 11:00",ja:"チェックアウト11:00"},
+    info:{ko:"프런트에 짐 보관을 부탁하고 가볍게 출발.",ja:"フロントに荷物を預けて身軽に出発。"},map:P(L.HOTEL)},
+   {s:"10:40",e:"11:00",kind:"move",name:{ko:"호텔 → 럭키 삐에로",ja:"ホテル → ラッキーピエロ"},
+    mode:{ko:"🚋 시덴 약 7분(末広町) + 🚶 3분",ja:"🚋 市電 約7分(末広町) + 🚶3分"},map:D(L.HOTEL,L.LP,"transit")},
+   {s:"11:00",e:"12:00",kind:"food",name:{ko:"ラッキーピエロ ベイエリア本店",ja:"ラッキーピエロ ベイエリア本店"},
+    hours:{ko:"10:00–21:00 (L.O. 20:30) · 연중무휴",ja:"10:00–21:00 (L.O. 20:30) · 無休"},
+    info:{ko:"간판 메뉴 ‘차이니즈 치킨버거’. 점심 피크 전에 들어가기.",ja:"看板の「チャイニーズチキンバーガー」。昼のピーク前に。"},
+    map:P(L.LP)},
+   {s:"12:00",e:"13:15",kind:"spot",name:{ko:"赤レンガ倉庫 · 八幡坂 · 元町 산책",ja:"赤レンガ倉庫 · 八幡坂 · 元町 散策"},
+    info:{ko:"언덕길은 눈·빙판이 많으니 미끄럼 방지 신발 추천.",ja:"坂道は雪や凍結が多いので滑りにくい靴を。"},
+    map:D(L.LP,L.MOTO,"walking",[L.HACHI])},
+   {s:"13:15",e:"13:30",kind:"move",name:{ko:"元町 → Angelique Voyage",ja:"元町 → アンジェリックヴォヤージュ"},
+    mode:{ko:"🚶 도보 약 10분",ja:"🚶 徒歩 約10分"},map:D(L.MOTO,L.ANGE,"walking")},
+   {s:"13:30",e:"14:15",kind:"food",name:{ko:"Angelique Voyage",ja:"アンジェリック ヴォヤージュ"},
+    hours:{ko:"10:00–19:00 · 월·화 휴무(공휴일이면 다음 날) · 재료 소진 시 조기 마감",ja:"10:00–19:00 · 月・火定休(祝日の場合翌日) · 材料がなくなり次第閉店"},
+    info:{ko:"주문 후 만드는 쫀득한 크레이프는 ‘유통기한 30분’ — 바로 먹기. 쇼콜라는 선물용으로.",
+          ja:"注文後に作るもちもちクレープは「賞味期限30分」— すぐ食べよう。ショコラはおみやげに。"},
+    map:P(L.ANGE)},
+   {s:"14:20",e:"14:45",kind:"move",name:{ko:"Angelique → 호텔",ja:"アンジェリック → ホテル"},
+    mode:{ko:"🚶 3분 + 🚋 시덴 약 8분 + 🚶",ja:"🚶3分 + 🚋 市電 約8分 + 🚶"},map:D(L.ANGE,L.HOTEL,"transit")},
+   {s:"14:45",e:"17:15",kind:"stay",name:{ko:"역 주변에서 쉬기 · 기념품 · 짐 찾기",ja:"駅周辺でひと休み · おみやげ · 荷物受取"},
+    info:{ko:"호텔이 함께 있는 상업시설과 역 안에서 여유롭게.",ja:"ホテル併設の商業施設や駅構内でゆっくり。"},map:P(L.HOTEL)},
+   {s:"17:20",e:"17:45",kind:"move",name:{ko:"호텔 → 하코다테공항",ja:"ホテル → 函館空港"},
+    mode:{ko:"🚌 공항 셔틀버스 / 🚕 택시 약 20분",ja:"🚌 空港シャトルバス / 🚕 タクシー 約20分"},
+    info:{ko:"셔틀버스는 역 앞 버스터미널 11번 승강장. 저녁 막차가 17시대라 12월 시간표를 미리 확인(놓치면 택시).",
+          ja:"シャトルバスは駅前バスターミナル11番のりば。夕方の最終が17時台なので12月の時刻表を事前に確認(逃したらタクシー)。"},
+    map:D(L.HOTEL,L.HKD,"driving")},
+   {s:"17:45",e:"19:00",kind:"food",name:{ko:"공항에서 저녁 · 기념품 · 보안검사",ja:"空港で夕食 · おみやげ · 保安検査"},map:P(L.HKD)},
+   {s:"19:20",e:"20:50",kind:"move",name:{ko:"✈️ 하코다테 → 하네다",ja:"✈️ 函館 → 羽田"},
+    mode:{ko:"✈️ 비행기",ja:"✈️ 飛行機"},map:D(L.HKD,L.HND,"flying")},
+   {s:"21:00",e:"22:00",kind:"move",name:{ko:"하네다 → 집",ja:"羽田 → 自宅"},
+    mode:{ko:"🚃 대중교통",ja:"🚃 公共交通"},map:P(L.HND),btn:"toHome"}
+  ]}
+];
+
+/* ── state ── */
+const store = {
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+let lang = store.get("hk_lang")==="ja" ? "ja" : "ko";
+let day = (()=>{const d=new Date(),m=d.getMonth()+1,dd=d.getDate(),y=d.getFullYear();
+  if(y===2026&&m===12&&dd===18)return 1; if(y===2026&&m===12&&dd===19)return 2; return 0;})();
+let interactive=!!(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches), collapsed=false, active=null, curSpec=null;
+
+const $=(id)=>document.getElementById(id);
+const tt=(o)=>o?(o[lang]||o.ko):"";
+const toMin=(s)=>{const [h,m]=s.split(":").map(Number);return h*60+m};
+function durTxt(s,e){let m=toMin(e)-toMin(s);const t=T[lang];
+  if(m>=60){const h=Math.floor(m/60),r=m%60;return h+t.h+(r?" "+r+t.min:"")}return m+t.min}
+
+/* ── map ── */
+function embedUrl(spec){
+  const k=encodeURIComponent(MAPS_API_KEY);
+  const lg = lang==="ja"?"ja":"ko";
+  if(spec.mode==="place")
+    return `https://www.google.com/maps/embed/v1/place?key=${k}&q=${encodeURIComponent(spec.q)}&language=${lg}&region=JP`;
+  let u=`https://www.google.com/maps/embed/v1/directions?key=${k}&origin=${encodeURIComponent(spec.o)}&destination=${encodeURIComponent(spec.d)}&mode=${spec.travel}&language=${lg}&region=JP`;
+  if(spec.wp&&spec.wp.length&&spec.travel!=="transit"&&spec.travel!=="flying") u+=`&waypoints=${spec.wp.map(encodeURIComponent).join("|")}`;
+  return u;
 }
-document.addEventListener("click",e=>{const d=e.target.dataset;
-if(d.l){lang=d.l;try{localStorage.setItem("lang",lang)}catch(x){}render();show(last)}
-else if(d.t!==undefined){tab=+d.t;render();overview();$("scroll").scrollTop=0}
-else if(e.target.id=="lock"){free=!free;mapState()}
-else if(e.target.id=="fold"){folded=!folded;free=false;mapState()}
-else if(d.m){folded=false;mapState();const m=Q.find(q=>q[0]==d.m)[9];show(Array.isArray(m)?`directions?origin=${E(m[0])}&destination=${E(m[1])}&mode=${m[2]}`:`place?q=${E(m)}`)}
-else if(e.target.id=="day"){folded=false;mapState();overview()}});
-render();overview();
+function showMap(spec,label){
+  curSpec=spec;
+  $("mappill").textContent=label||"";
+  const keyOk = MAPS_API_KEY && MAPS_API_KEY!=="YOUR_API_KEY";
+  $("nokey").hidden = keyOk; $("map").style.display = keyOk?"":"none";
+  if(!keyOk){$("nokey").innerHTML=T[lang].noKey;return}
+  const u=embedUrl(spec); if($("map").src!==u) $("map").src=u;
+}
+function showDayRoute(){
+  active=null; markActive();
+  showMap(DAYS[day].route, T[lang].days[day]+" · "+T[lang].dayRouteLbl);
+}
+function setCollapsed(v){
+  collapsed=v; $("mapbox").classList.toggle("collapsed",v);
+  $("icoCollapse").innerHTML = v ? '<path d="M6 9l6 6 6-6"/>' : '<path d="M6 15l6-6 6 6"/>';
+  $("btnCollapse").setAttribute("aria-label", v?T[lang].expand:T[lang].collapse);
+  $("btnCollapse").title = v?T[lang].expand:T[lang].collapse;
+}
+function setInteractive(v){
+  interactive=v; $("mapbox").classList.toggle("interactive",v); $("btnInteract").classList.toggle("on",v);
+  $("btnInteract").title = v?T[lang].locked:T[lang].interact;
+}
+
+let toastT;
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),1800)}
+function gmapsFor(spec){
+  if(!spec) return null;
+  if(spec.mode==="place"||spec.travel==="flying")
+    return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(spec.mode==="place"?spec.q:spec.d);
+  let u="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(spec.o)+"&destination="+encodeURIComponent(spec.d)+"&travelmode="+spec.travel;
+  if(spec.wp&&spec.wp.length&&spec.travel!=="transit") u+="&waypoints="+spec.wp.map(encodeURIComponent).join("%7C");
+  return u;
+}
+/* ── google maps app links (home stored only on this device) ── */
+function gmaps(origin,dest){
+  let u="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+encodeURIComponent(dest);
+  if(origin) u+="&origin="+encodeURIComponent(origin);
+  return u;
+}
+let pending=null;
+function openHome(after){
+  pending=after||null; const t=T[lang];
+  $("sh-title").textContent=t.shTitle; $("sh-desc").textContent=t.shDesc;
+  $("sh-input").placeholder=t.shPh; $("sh-input").value=store.get("hk_home")||"";
+  $("sh-save").textContent=t.save; $("sh-cancel").textContent=t.cancel; $("sh-del").textContent=t.del;
+  $("sheet").classList.add("open");
+}
+function closeHome(){$("sheet").classList.remove("open"); pending=null}
+function goHnd(){location.href=gmaps(store.get("hk_home")||"",L.HND)}
+function goHome(){const h=store.get("hk_home"); if(!h){openHome(goHome);return} location.href=gmaps(L.HND,h)}
+
+/* ── render ── */
+function render(){
+  const t=T[lang]; document.documentElement.lang=lang;
+  $("meta").textContent=t.meta;
+  $("lang-ko").classList.toggle("on",lang==="ko"); $("lang-ja").classList.toggle("on",lang==="ja");
+  $("btnRoute").title=t.route; $("btnOpen").title=t.openG; setInteractive(interactive); setCollapsed(collapsed);
+
+  $("tabs").innerHTML=DAYS.map((d,i)=>`<button class="${i===day?"on":""}" data-day="${i}"><b>${t.days[i]}</b><span>(${t.dows[i]}) Day ${i+1}</span></button>`).join("");
+
+  const D0=DAYS[day];
+  let h=`<div class="daysum"><h2>${tt(D0.title)}</h2><p>${tt(D0.sum)}</p></div>`;
+  D0.items.forEach((it,i)=>{
+    const move=it.kind==="move";
+    const chips=[];
+    chips.push(`<span class="chip">⏱ ${move?t.travel:t.stay} ${durTxt(it.s,it.e)}</span>`);
+    if(it.mode) chips.push(`<span class="chip mode">${tt(it.mode)}</span>`);
+    if(it.badge==="rsv") chips.push(`<span class="chip rsv">✓ ${t.rsv}</span>`);
+    if(it.badge==="opt") chips.push(`<span class="chip opt">${t.opt}</span>`);
+    let info="";
+    if(it.hours) info+=`<div><span class="h">🕘 ${t.hours}</span> ${tt(it.hours)}</div>`;
+    if(it.info) info+=`<div>${tt(it.info)}</div>`;
+    let acts=`<button data-view="${i}">📍 ${t.view}</button>`;
+    if(it.btn==="toHnd") acts+=`<button class="home" data-go="hnd">🏠 ${t.toHnd}</button>`;
+    if(it.btn==="toHome") acts+=`<button class="home" data-go="home">🏠 ${t.toHome}</button>`;
+    h+=`<div class="item ${move?"move":""}"><div class="time"><b>${it.s}</b><span>–${it.e}</span></div>
+      <div class="card${active===i?" active":""}" id="card-${i}"><h3>${tt(it.name)}</h3>
+      <div class="chips">${chips.join("")}</div>${info?`<div class="info">${info}</div>`:""}
+      <div class="acts">${acts}</div></div></div>`;
+  });
+  h+=notesHtml();
+  $("list").innerHTML=h;
+}
+function markActive(){
+  document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));
+  if(active!==null){const c=$("card-"+active); if(c)c.classList.add("active")}
+}
+function notesHtml(){
+  if(lang==="ja") return `<div class="notes">
+   <h4>メモ</h4><ul>
+   <li>営業時間・定休日は2026年12月11日にウェブで確認した情報です。変更の可能性があるので、出発前に公式情報も確認してください。</li>
+   <li>六花亭 五稜郭店の喫茶開始は資料により10:30/11:00と表記が異なります。</li>
+   <li>12月の函館は雪・凍結が多い季節。滑りにくい靴と手袋・帽子を。</li>
+   <li>地図はタップしても動きません。右上の ✋ ボタンで操作をオン/オフ。</li></ul></div>`;
+  return `<div class="notes">
+   <h4>메모</h4><ul>
+   <li>영업시간·휴무일은 2026년 12월 11일 웹에서 확인한 정보예요. 바뀔 수 있으니 출발 전 공식 정보도 확인하세요.</li>
+   <li>六花亭 五稜郭店 킷사 시작 시간은 자료에 따라 10:30/11:00으로 표기가 달라요.</li>
+   <li>12월 하코다테는 눈·빙판이 잦아요. 미끄럼 방지 신발과 장갑·모자를 챙기세요.</li>
+   <li>지도는 터치해도 움직이지 않아요. 오른쪽 위 ✋ 버튼으로 조작을 켜고 끌 수 있어요.</li></ul></div>`;
+}
+
+/* ── events ── */
+document.addEventListener("click",(e)=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.lang){lang=b.dataset.lang;store.set("hk_lang",lang);render();
+    if(active!==null){const it=DAYS[day].items[active];showMap(it.map,tt(it.name))}else showDayRoute();return}
+  if(b.dataset.day!==undefined){day=+b.dataset.day;active=null;render();$("list").scrollTop=0;showDayRoute();return}
+  if(b.dataset.view!==undefined){active=+b.dataset.view;const it=DAYS[day].items[active];
+    if(collapsed)setCollapsed(false); markActive(); showMap(it.map,tt(it.name)); return}
+  if(b.dataset.go==="hnd"){goHnd();return}
+  if(b.dataset.go==="home"){goHome();return}
+});
+$("btnRoute").onclick=(e)=>{e.stopPropagation();showDayRoute()};
+$("btnInteract").onclick=(e)=>{e.stopPropagation();setInteractive(!interactive);toast(interactive?T[lang].hintOn:T[lang].hintOff)};
+$("btnOpen").onclick=(e)=>{e.stopPropagation();const u=gmapsFor(curSpec);if(u)window.open(u,"_blank","noopener")};
+$("shield").onclick=(e)=>{e.stopPropagation();toast(T[lang].hintLock)};
+$("btnCollapse").onclick=(e)=>{e.stopPropagation();setCollapsed(!collapsed)};
+$("homeBtn").onclick=(e)=>{e.stopPropagation();openHome()};
+$("sh-cancel").onclick=(e)=>{e.stopPropagation();closeHome()};
+$("sh-del").onclick=(e)=>{e.stopPropagation();store.del("hk_home");closeHome()};
+$("sh-save").onclick=(e)=>{e.stopPropagation();const v=$("sh-input").value.trim();
+  const next=pending; if(v)store.set("hk_home",v); closeHome(); if(v&&next)next()};
+$("sheet").onclick=(e)=>{if(e.target.id==="sheet")closeHome()};
+
+render(); showDayRoute();
 </script>
 </body>
 </html>
