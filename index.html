@@ -61,7 +61,15 @@ html[lang=ja] body{word-break:normal;line-break:strict}
 #plan a{color:#1d5b9c;font-size:13px}
 #plan .move a{color:#8fd0ff}
 
-#gmap{width:100%;height:340px;border:3px solid #cfe6ff;border-radius:18px;background:#16224a;display:block}
+#mapbox{position:relative}
+#shield{position:absolute;inset:0}
+.free #shield{display:none}
+.folded #mapbox{display:none}
+.mapbtns{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mapbtns button{font-size:12px;padding:5px 11px}
+#lock[aria-pressed=true]{background:var(--gold);color:#2a1c00}
+.folded #lock{display:none}
+#gmap{width:100%;height:min(300px,36vh);border:3px solid #cfe6ff;border-radius:18px;background:#16224a;display:block}
 #mapbar{position:sticky;top:0;z-index:2;background:#0b1128;padding:8px 0}
 #nokey{font-size:13px;color:var(--gold)}
 #plan button{font-size:13px;padding:3px 10px;margin-top:4px;color:#1d5b9c;border-color:#c9bd9f}
@@ -74,8 +82,8 @@ html[lang=ja] body{word-break:normal;line-break:strict}
 <p class="sub">2026.12.17 — 12.19</p>
 <div id="lang"><button data-l="ko" lang="ko">한국어</button><button data-l="ja" lang="ja">日本語</button></div>
 <div id="tabs" role="tablist"></div>
-<div id="mapbar"><iframe id="gmap" title="구글맵" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-<div><button id="day">그날 전체 동선</button></div><p id="nokey" hidden>지도를 보려면 파일의 API_KEY에 키를 넣어 주세요.</p></div>
+<div id="mapbar"><div id="mapbox"><iframe id="gmap" title="구글맵" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div id="shield"></div></div>
+<div class="mapbtns"><button id="day">그날 전체 동선</button><button id="lock" aria-pressed="false"></button><button id="fold" aria-expanded="true"></button></div><p id="nokey" hidden>지도를 보려면 파일의 API_KEY에 키를 넣어 주세요.</p></div>
 <ol id="plan"></ol>
 <p class="sub" id="foot">전체 동선은 방문 순서를 자동차 경로로 이은 것이에요. 이동·체류 시간은 어림값이에요.</p>
 </main>
@@ -87,12 +95,15 @@ const $=id=>document.getElementById(id),E=encodeURIComponent;
 let tab=0,lang="ko";
 try{if(localStorage.getItem("lang")=="ja")lang="ja"}catch(e){}
 const JA={"0m0": ["自宅 → 羽田空港", "電車で約1時間。", ""], "0h0": ["羽田で搭乗手続き", "荷物を預けて保安検査。ターミナルは航空会社で異なるので予約メールを確認（JALは第1、ANA・AIRDOは第2）。", ""], "0m2": ["羽田 → 函館", "飛行時間は1時間25分。", ""], "0a1": ["函館空港に到着", "荷物を受け取って1階のバス乗り場へ。", ""], "0m4": ["空港 → 函館駅", "シャトルバスで約20分、700円。", ""], "0a2": ["ホテルにチェックイン", "荷物を置いて暖かい服に着替える。", ""], "0m6": ["ホテル → ジンギスカン", "徒歩約7分。", ""], "0a3": ["ジンギスカン 登楽居", "生ラムとラムのたたき。", "営業17:00～22:00、水曜定休。予約がおすすめ。"], "0h1": ["ホテルの大浴場・休憩", "初日は早めに休む。", ""], "0a4": ["（任意）鮨和処 つかさ", "大浴場の代わりに行ける2軒目。タクシーで約10分。", "営業18:00～3:00、日曜定休。"], "1a2": ["ホテルの朝食", "2階 PRE GALOのビュッフェでゆっくり朝ごはん。", "朝食6:00～10:00、最終入店9:30。"], "1m11": ["ホテル → 五稜郭", "市電「五稜郭公園前」下車、徒歩約15分。", ""], "1b2": ["六花亭 五稜郭店", "カフェでゆっくり休憩。余裕があれば隣のタワーへ。", "カフェは木曜休み、ラストオーダー15:30。"], "1m13": ["五稜郭 → 松風町", "市電「松風町」下車。", ""], "1c2": ["塩ラーメン 鳳蘭", "軽めの昼食。", "営業11:00～20:00、火曜定休。"], "1m15": ["松風町 → アンジェリック", "市電「大町」下車、徒歩。", ""], "1b4": ["Angelique Voyage", "フォンダンショコラとクレープ。イートインなし。", "営業10:00～19:00、月・火曜休み。午後はクレープが売り切れることも。"], "1m17": ["アンジェリック → ロープウェイ", "徒歩約20分。", ""], "1b5": ["函館山の夕景・夜景", "日の入りは16時ごろ。", "強風の場合は運休の可能性あり。"], "1m19": ["ロープウェイ → 赤レンガ", "徒歩約15分。", ""], "1b6": ["はこだてクリスマスファンタジー", "18:00に点灯の花火、18:30に赤いツリー。", "12/25まで開催。"], "1m21": ["赤レンガ → 魚和", "十字街から市電で松風町へ。", ""], "1b7": ["魚和 Uonagi", "海鮮居酒屋で夕食。", "営業17:00～24:00。要予約。"], "1h3": ["ホテルの大浴場・休憩", "体を温めてぐっすり。", ""], "2h4": ["ホテルの朝食・チェックアウト", "朝食後はゆっくり荷造り。チェックアウトして荷物を預けられるか確認。", "朝食の最終入店9:30、チェックアウト11:00。"], "2m25": ["ホテル → 赤レンガ", "市電「十字街」下車。", ""], "2c3": ["金森赤レンガ倉庫で買い物", "お土産を買う。", ""], "2m27": ["赤レンガ → ラッキーピエロ", "すぐ隣です。", ""], "2b3": ["ラッキーピエロ ベイエリア本店", "昼食。行列ができることも。", "営業10:00～21:00"], "2m29": ["ベイエリア → 函館駅", "市電で戻る。", ""], "2h5": ["自由時間", "カフェで休憩か、駅周辺を散歩。", ""], "2c4": ["荷物の受け取り", "ホテルで荷物を受け取り、駅前のバス乗り場へ。", ""], "2m32": ["函館駅 → 空港", "シャトルバスで約20分、700円。時刻表は前日に確認。", ""], "2h6": ["空港で手続き・お土産", "余裕をもって手続き。", ""], "2m34": ["函館 → 羽田", "飛行時間は1時間30分。", ""], "2m35": ["羽田空港 → 自宅", "電車で約1時間。", ""]};
-const T={ko:{title:"하코다테 여행",tabs:["17일 (목)","18일 (금)","19일 (토)"],h:"시간",m:"분",sp:" ",move:"이동 ",see:"🗺️ 지도에서 보기",nav:"🧭 현재 위치에서 길찾기",back:"🧭 하네다에서 집까지 길찾기",day:"그날 전체 동선",map:"구글맵",nokey:"지도를 보려면 파일의 API_KEY에 키를 넣어 주세요.",foot:"전체 동선은 방문 순서를 자동차 경로로 이은 것이에요. 이동·체류 시간은 어림값이에요."},
-ja:{title:"函館旅行",tabs:["17日（木）","18日（金）","19日（土）"],h:"時間",m:"分",sp:"",move:"移動 ",see:"🗺️ 地図で見る",nav:"🧭 現在地からの経路",back:"🧭 羽田から自宅までの経路",day:"この日の全ルート",map:"Googleマップ",nokey:"地図を表示するには、ファイルのAPI_KEYにキーを入れてください。",foot:"全ルートは訪問順を車の経路でつないだものです。移動・滞在時間は目安です。"}};
+const T={ko:{unlock:"🖐 지도 움직이기",locked:"🔒 지도 고정",fold:"▲ 지도 접기",open:"▼ 지도 펼치기",title:"하코다테 여행",tabs:["17일 (목)","18일 (금)","19일 (토)"],h:"시간",m:"분",sp:" ",move:"이동 ",see:"🗺️ 지도에서 보기",nav:"🧭 현재 위치에서 길찾기",back:"🧭 하네다에서 집까지 길찾기",day:"그날 전체 동선",map:"구글맵",nokey:"지도를 보려면 파일의 API_KEY에 키를 넣어 주세요.",foot:"전체 동선은 방문 순서를 자동차 경로로 이은 것이에요. 이동·체류 시간은 어림값이에요."},
+ja:{unlock:"🖐 地図を操作",locked:"🔒 地図を固定",fold:"▲ 地図を閉じる",open:"▼ 地図を開く",title:"函館旅行",tabs:["17日（木）","18日（金）","19日（土）"],h:"時間",m:"分",sp:"",move:"移動 ",see:"🗺️ 地図で見る",nav:"🧭 現在地からの経路",back:"🧭 羽田から自宅までの経路",day:"この日の全ルート",map:"Googleマップ",nokey:"地図を表示するには、ファイルのAPI_KEYにキーを入れてください。",foot:"全ルートは訪問順を車の経路でつないだものです。移動・滞在時間は目安です。"}};
 const mins=x=>+x.slice(0,2)*60+ +x.slice(3);
 const span=(a,b)=>{const m=mins(b)-mins(a),h=m/60|0;const L=T[lang];return (h?h+L.h:"")+(m%60?(h?L.sp:"")+m%60+L.m:"")};
 const BASE="https://www.google.com/maps/embed/v1/";
-let last="";
+let last="",free=false,folded=false;
+function mapState(){const L=T[lang],c=$("mapbar").classList;c.toggle("free",free);c.toggle("folded",folded);
+$("lock").textContent=free?L.locked:L.unlock;$("lock").setAttribute("aria-pressed",free);
+$("fold").textContent=folded?L.open:L.fold;$("fold").setAttribute("aria-expanded",!folded)}
 function show(path){last=path;if(!API_KEY){$("nokey").hidden=false;return}$("gmap").src=BASE+path+"&key="+E(API_KEY)+"&language="+lang}
 function overview(){const l=[...new Set(Q.filter(q=>q[1]==tab&&q[2]=="main"&&typeof q[9]=="string"&&q[9]).map(q=>q[9]))];
 const w=l.slice(1,-1);show(`directions?origin=${E(l[0])}&destination=${E(l[l.length-1])}${w.length?"&waypoints="+w.map(E).join("|"):""}&mode=driving`)}
@@ -101,14 +112,17 @@ const L=T[lang];
 document.documentElement.lang=lang;document.title=L.title;
 $("ttl").textContent=L.title;$("foot").textContent=L.foot;$("day").textContent=L.day;$("nokey").textContent=L.nokey;$("gmap").title=L.map;
 document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lang));
+mapState();
 $("tabs").innerHTML=L.tabs.map((d,i)=>`<button role="tab" aria-selected="${i==tab}" data-t="${i}">${d}</button>`).join("");
 $("plan").innerHTML=Q.filter(q=>q[1]==tab).map(([id,d,ty,t,ic,n0,,tx0,w0,m,e])=>{const[n,tx,w]=lang=="ja"?JA[d+id]:[n0,tx0,w0];return `<li class="${ty}"><span class="tm">${t}</span><div class="bx"><b>${ic} ${n}</b><small>${t}~${e} · ${ty=="move"?L.move:""}${span(t,e)}</small><small>${tx}</small>${w?`<small class="warn">⚠ ${w}</small>`:""}${m?`<button data-m="${id}">${L.see}</button>`:""}${id=="m0"?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${E("羽田空港")}&travelmode=transit">${L.nav}</a>`:""}${id=="m35"?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${E("羽田空港")}&travelmode=transit">${L.back}</a>`:""}</div></li>`}).join("");
 }
 document.addEventListener("click",e=>{const d=e.target.dataset;
 if(d.l){lang=d.l;try{localStorage.setItem("lang",lang)}catch(x){}render();show(last)}
 else if(d.t!==undefined){tab=+d.t;render();overview()}
-else if(d.m){const m=Q.find(q=>q[0]==d.m)[9];show(Array.isArray(m)?`directions?origin=${E(m[0])}&destination=${E(m[1])}&mode=${m[2]}`:`place?q=${E(m)}`)}
-else if(e.target.id=="day")overview()});
+else if(e.target.id=="lock"){free=!free;mapState()}
+else if(e.target.id=="fold"){folded=!folded;free=false;mapState()}
+else if(d.m){folded=false;mapState();const m=Q.find(q=>q[0]==d.m)[9];show(Array.isArray(m)?`directions?origin=${E(m[0])}&destination=${E(m[1])}&mode=${m[2]}`:`place?q=${E(m)}`)}
+else if(e.target.id=="day"){folded=false;mapState();overview()}});
 render();overview();
 </script>
 </body>
